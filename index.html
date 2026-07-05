@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iyiola Kayode Oni — Graphic Designer & Visual Storyteller</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600&amp;display=swap');
+
+  /* ============================================================
+     1. DESIGN TOKENS — single source of truth for the palette.
+     ============================================================ */
+  :root {
+    --bg-base:      #0a0a0f;
+    --bg-panel-alt: #18181b;
+    --bg-panel-deep:#09090b;
+    --accent:       #22ff88;
+    --accent-hover: #1de070;
+    --border-soft:  rgb(255 255 255 / 0.10);
+    --text-muted:   rgb(255 255 255 / 0.70);
+  }
+
+  /* ============================================================
+     2. TYPOGRAPHY
+     ============================================================ */
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg-base); color: #fff; overflow-x: hidden; }
+  .display-font { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.025em; }
+  .neon-green { color: var(--accent); }
+
+  /* Fluid type: scales continuously with viewport width instead of jumping
+     at breakpoints, so it looks right on phones, laptops, and large/TV displays. */
+  .hero-title  { font-size: clamp(2.25rem, 5vw + 1.25rem, 4.875rem); }
+  .section-title { font-size: clamp(1.75rem, 2.6vw + 1.1rem, 2.75rem); line-height: 1.08; letter-spacing: -0.03em; }
+  .stat-number { font-size: clamp(1.5rem, 3vw + 0.5rem, 2.5rem); }
+
+  .eyebrow { font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; color: var(--accent); text-transform: uppercase; }
+
+  /* ============================================================
+     3. LAYOUT PRIMITIVES
+     ============================================================ */
+
+  /* Slideshow — stage arrows */
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 2.5rem; height: 2.5rem; border-radius: 9999px;
+    background: rgb(10 10 15 / 0.75); border: 1px solid var(--border-soft);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    z-index: 10;
+  }
+  @media (min-width: 640px) {
+    .carousel-arrow { width: 3rem; height: 3rem; }
+  }
+  .carousel-arrow:hover { background: var(--accent); color: var(--bg-base); }
+
+  /* Mobile nav menu */
+  #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+  #mobile-menu.open { max-height: 24rem; }
+
+  /* Slideshow — thumbnail strip */
+  .thumb {
+    flex: 0 0 auto; width: clamp(76px, 24vw, 108px); aspect-ratio: 16 / 10; border-radius: 0.75rem;
+    overflow: hidden; cursor: pointer; border: 2px solid transparent;
+    opacity: 0.5; transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb { position: relative; }
+  .thumb-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem; text-shadow: 0 1px 4px rgb(0 0 0 / 0.7); pointer-events: none; }
+  .thumb:hover { opacity: 0.85; }
+  .thumb.active { opacity: 1; border-color: var(--accent); }
+  #thumb-strip { scrollbar-width: thin; scrollbar-color: var(--border-soft) transparent; }
+
+  /* ============================================================
+     4. INTERACTIVE COMPONENTS
+     ============================================================ */
+  .nav-link { transition: color 0.2s ease; color: var(--text-muted); }
+  .nav-link:hover { color: var(--accent); }
+
+  .btn-primary { background: var(--accent); color: var(--bg-base); font-weight: 600; transition: background-color 0.2s ease; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { border: 1px solid rgb(255 255 255 / 0.3); transition: background-color 0.2s ease; }
+  .btn-secondary:hover { background: rgb(255 255 255 / 0.05); }
+
+  .stat-card { background: var(--bg-base); border-radius: 1.5rem; padding: 1rem; display: flex; gap: 0.75rem; align-items: center; }
+  @media (min-width: 640px) {
+    .stat-card { padding: 1.5rem; gap: 1rem; }
+  }
+  .stat-number { font-weight: 600; color: var(--accent); line-height: 1; }
+
+  .service-card { background: var(--bg-panel-alt); border: 1px solid var(--border-soft); border-radius: 1.5rem; padding: 1.75rem; }
+
+  .form-field { width: 100%; background: var(--bg-panel-deep); border: 1px solid rgb(255 255 255 / 0.2); border-radius: 1rem; padding: 0.75rem 1.25rem; outline: none; transition: border-color 0.2s ease; }
+  .form-field:focus { border-color: var(--accent); }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #slide-image, #slide-video, .carousel-arrow, .thumb, .nav-link, .btn-primary, .btn-secondary, .form-field { transition: none; }
+  }
+</style>
+</head>
+<body class="bg-[#0a0a0f] text-white">
+
+  <!-- NAV -->
+  <nav class="sticky top-0 z-50 bg-[#0a0a0f]/95 backdrop-blur-lg border-b border-white/10">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between">
+      <div class="flex items-center gap-x-2 sm:gap-x-3 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-[#22ff88] flex items-center justify-center shrink-0">
+          <span class="text-[#0a0a0f] font-black text-2xl sm:text-3xl leading-none mt-[-2px]">IK</span>
+        </div>
+        <div class="min-w-0">
+          <span class="font-semibold tracking-tighter text-lg sm:text-xl md:text-2xl truncate block">Iyiola Kayode Oni</span>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-x-6 lg:gap-x-8 text-sm font-medium">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="Iyiola-Kayode-Oni-Resume_Graphic Designer.pdf" download class="nav-link flex items-center gap-x-1.5"><i class="fas fa-download text-xs"></i> Resume</a>
+      </div>
+      <div class="flex items-center gap-x-2 sm:gap-x-4">
+        <!-- TODO: swap in your real LinkedIn / Instagram / Behance URLs -->
+        <a href="https://www.linkedin.com/in/iyiola-kayode-oni-ab7589397?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" aria-label="LinkedIn" class="hidden sm:inline-block text-white/60 hover:text-[#22ff88] transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+        <a href="#hire" class="btn-primary px-4 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-sm flex items-center gap-x-2 whitespace-nowrap">
+          <span>Hire Me</span>
+        </a>
+        <button id="menu-toggle" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl border border-white/15 text-white shrink-0">
+          <i class="fas fa-bars" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu panel -->
+    <div id="mobile-menu" class="md:hidden">
+      <div class="border-t border-white/10 bg-[#0a0a0f] px-4 py-4 flex flex-col gap-y-1 text-sm font-medium">
+        <a href="#work" onclick="toggleMobileMenu()" class="nav-link py-2.5">Work</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="nav-link py-2.5">Services</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="nav-link py-2.5">About</a>
+        <a href="Iyiola-Kayode-Oni-Resume_Graphic Designer.pdf" download class="nav-link py-2.5 flex items-center gap-x-1.5"><i class="fas fa-download text-xs"></i> Resume</a>
+        <a href="https://www.linkedin.com/in/iyiola-kayode-oni-ab7589397?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="nav-link py-2.5 flex items-center gap-x-1.5"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
+    <div class="grid md:grid-cols-12 gap-x-8 gap-y-10 items-center">
+      <div class="md:col-span-7">
+        <div class="inline-flex items-center gap-x-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-5 sm:mb-6 text-xs sm:text-sm">
+          <div class="w-2 h-2 bg-[#22ff88] rounded-full animate-pulse shrink-0"></div>
+          <span class="font-medium">Available for freelance &amp; full-time roles</span>
+        </div>
+
+        <h1 class="hero-title display-font leading-[1.05] sm:leading-[0.95] font-bold tracking-tighter">
+          I create visuals<br class="hidden sm:block">that <span class="neon-green">stop scrolls</span><br class="hidden sm:block">and start conversations.
+        </h1>
+
+        <p class="mt-5 sm:mt-6 max-w-lg text-base sm:text-lg md:text-xl text-white/70">
+          Graphic designer from Port Harcourt, Nigeria. I blend Nigerian energy with modern tech &amp; esports aesthetics.
+        </p>
+
+        <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+          <a href="#hire" class="btn-primary px-6 sm:px-8 py-3.5 sm:py-4 rounded-3xl flex items-center justify-center gap-x-3 text-base sm:text-lg">
+            <span>Let's work together</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#work" class="btn-secondary px-6 sm:px-8 py-3.5 sm:py-4 rounded-3xl text-base sm:text-lg flex items-center justify-center gap-x-3 font-medium">
+            See full work
+          </a>
+        </div>
+      </div>
+
+      <!-- Professional headshot -->
+      <div class="md:col-span-5">
+        <div class="relative max-w-sm mx-auto md:max-w-none">
+          <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+            <img src="image.jpeg" alt="Iyiola Kayode Oni — Professional Portrait" class="w-full h-full object-cover aspect-[4/3.8]">
+          </div>
+          <div class="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 bg-[#111] border border-white/20 px-4 py-2.5 sm:px-6 sm:py-3 rounded-2xl flex items-center gap-x-3 max-w-[calc(100%-1.5rem)]">
+            <div class="text-xs sm:text-sm">
+              <div class="font-semibold">Currently</div>
+              <div class="text-[#22ff88] truncate">Lead Designer @ ProCoach</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-3xl p-px">
+      <div class="stat-card"><div class="stat-number">10+</div><div><div class="font-medium">Projects delivered</div><div class="text-xs text-white/60">9 countries</div></div></div>
+      <div class="stat-card"><div class="stat-number">47</div><div><div class="font-medium">Happy clients</div><div class="text-xs text-white/60">Startups &amp; brands</div></div></div>
+      <div class="stat-card"><div class="stat-number">320</div><div><div class="font-medium">Designs created</div><div class="text-xs text-white/60">Last 18 months</div></div></div>
+      <div class="stat-card"><div class="stat-number">4.5</div><div><div class="font-medium">Average rating</div><div class="text-[#22ff88]">★★★★★</div></div></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+    <div class="max-w-3xl">
+      <span class="eyebrow">About</span>
+      <h2 class="section-title font-bold tracking-tighter mt-1">I turn ideas into visuals that people remember.</h2>
+      <div class="mt-6 text-white/80 max-w-2xl text-[15.5px] leading-relaxed">
+        I'm a multidisciplinary graphic designer and visual storyteller based in Port Harcourt. I specialize in bold digital design for tech, sports, and culture — blending Nigerian aesthetics with clean, modern esports energy.
+      </div>
+      <div class="mt-6 flex flex-wrap gap-x-3 gap-y-2 text-sm">
+        <div class="px-4 py-1 bg-white/5 border border-white/10 rounded-2xl">Figma • Photoshop • Illustrator</div>
+        <div class="px-4 py-1 bg-white/5 border border-white/10 rounded-2xl">3+ years experience</div>
+        <div class="px-4 py-1 bg-white/5 border border-white/10 rounded-2xl">ProCoach (AI Sports) — Lead Designer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL PORTFOLIO — SLIDESHOW -->
+  <div id="work" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+    <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 mb-6 sm:mb-8">
+      <div>
+        <span class="eyebrow">Full body of work</span>
+        <h2 class="section-title font-bold tracking-tighter">Selected projects</h2>
+      </div>
+      <div class="hidden sm:block text-sm text-white/50 font-medium" id="slide-counter">01 / 01</div>
+    </div>
+
+    <!-- Slide stage -->
+    <div class="relative">
+      <div id="slide-stage" class="relative rounded-3xl overflow-hidden border border-white/10 bg-zinc-950 aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9] cursor-pointer group">
+        <img id="slide-image" src="" alt="" class="w-full h-full object-cover transition-opacity duration-300 ease-out">
+        <video id="slide-video" class="w-full h-full object-cover hidden" muted playsinline controls></video>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/5 to-transparent pointer-events-none"></div>
+        <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 border border-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <i class="fas fa-expand text-sm"></i>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-7 md:p-9">
+          <div id="slide-title" class="display-font text-xl sm:text-2xl md:text-4xl font-semibold"></div>
+          <div id="slide-desc" class="text-white/70 mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm md:text-base"></div>
+        </div>
+      </div>
+
+      <button onclick="changeSlide(-1)" aria-label="Previous project" class="carousel-arrow" style="left: 0.75rem;">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button onclick="changeSlide(1)" aria-label="Next project" class="carousel-arrow" style="right: 0.75rem;">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Thumbnail strip -->
+    <div id="thumb-strip" class="flex gap-3 mt-5 overflow-x-auto pb-2" role="tablist" aria-label="Project thumbnails"></div>
+
+    <div class="text-center mt-8">
+      <a href="https://wa.me/2348112179292" target="_blank" class="btn-secondary inline-flex items-center gap-x-2 px-6 py-3 rounded-full text-sm">
+        <span>Want to see even more? Message me on WhatsApp</span>
+        <i class="fab fa-whatsapp text-[#22ff88]"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div id="services" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-zinc-900/50 border-t border-white/10">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="eyebrow">Services</span>
+        <h2 class="section-title font-bold tracking-tighter mt-1">What I offer</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="service-card"><div class="flex items-center gap-3 mb-4"><i class="fas fa-palette text-3xl text-[#22ff88]"></i><h3 class="font-semibold text-xl">Brand &amp; Visual Identity</h3></div><p class="text-white/70">Logos, full brand systems, social kits, pitch decks.</p></div>
+        <div class="service-card"><div class="flex items-center gap-3 mb-4"><i class="fas fa-mobile-screen text-3xl text-[#22ff88]"></i><h3 class="font-semibold text-xl">UI/UX Design</h3></div><p class="text-white/70">Product interfaces, dashboards, mobile apps &amp; onboarding flows.</p></div>
+        <div class="service-card"><div class="flex items-center gap-3 mb-4"><i class="fas fa-bullhorn text-3xl text-[#22ff88]"></i><h3 class="font-semibold text-xl">Social Media &amp; Ads</h3></div><p class="text-white/70">Scroll-stopping posts, stories, ad creatives, campaign visuals.</p></div>
+        <div class="service-card"><div class="flex items-center gap-3 mb-4"><i class="fas fa-tachometer-alt text-3xl text-[#22ff88]"></i><h3 class="font-semibold text-xl">Sports &amp; Tech Graphics</h3></div><p class="text-white/70">Player cards, dashboards, esports branding, match visuals.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIRE SECTION -->
+  <div id="hire" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="eyebrow">Ready to work together?</span>
+        <h2 class="section-title font-bold tracking-tighter mt-1">Let's create something great.</h2>
+      </div>
+
+      <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-zinc-900 border border-white/10 p-8 rounded-3xl space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div><label for="name" class="text-sm text-white/70 block mb-1.5">Your Name</label><input id="name" type="text" required class="form-field"></div>
+          <div><label for="email" class="text-sm text-white/70 block mb-1.5">Email Address</label><input id="email" type="email" required class="form-field"></div>
+        </div>
+        <div><label for="project-type" class="text-sm text-white/70 block mb-1.5">What are you looking for?</label>
+          <select id="project-type" class="form-field">
+            <option>Brand Identity / Logo</option>
+            <option>UI/UX Design</option>
+            <option>Social Media Campaign</option>
+            <option>Product / App Design</option>
+            <option>Sports / Esports Graphics</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label for="message" class="text-sm text-white/70 block mb-1.5">Tell me about your project</label>
+          <textarea id="message" rows="5" required class="form-field resize-y" placeholder="Project details, timeline, budget..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full py-4 rounded-3xl text-lg flex items-center justify-center gap-x-2">
+          <i class="fas fa-paper-plane"></i>
+          <span>Send Message</span>
+        </button>
+      </form>
+
+      <div class="text-center mt-6 text-sm text-white/60">
+        Or reach me instantly: 
+        <a href="https://wa.me/2348112179292" target="_blank" class="text-[#22ff88] hover:underline">WhatsApp +234 811 217 9292</a> • 
+        <a href="/cdn-cgi/l/email-protection#325b4b5b5d5e531c59534b5d56575d5c5b72555f535b5e1c515d5f" class="text-[#22ff88] hover:underline"><span class="__cf_email__" data-cfemail="523b2b3b3d3e337c39332b3d36373d3c3b12353f333b3e7c313d3f">[email&#160;protected]</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 py-8 text-center text-xs text-white/50">
+    © 2026 Iyiola Kayode Oni • Port Harcourt, Nigeria
+  </div>
+
+  <!-- MODAL -->
+  <div id="image-modal" onclick="hideImageModal()" class="hidden fixed inset-0 bg-black/95 z-[100] items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" class="max-w-6xl w-full">
+      <div class="flex justify-end mb-3">
+        <button onclick="hideImageModal()" class="text-white/70 hover:text-white text-4xl leading-none">&times;</button>
+      </div>
+      <div class="bg-zinc-900 rounded-3xl overflow-hidden">
+        <img id="modal-image" class="w-full max-h-[70vh] sm:max-h-[82vh] object-contain bg-black" alt="">
+        <div class="p-4 sm:p-6">
+          <div id="modal-title" class="font-semibold text-lg sm:text-2xl"></div>
+          <div id="modal-desc" class="text-white/60 text-sm sm:text-base"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // ============================================================
+    // PORTFOLIO SLIDESHOW DATA
+    // Add/remove/reorder projects by editing this array — the stage,
+    // thumbnails, and counter are all generated from it.
+    // ============================================================
+    const portfolioItems = [
+      { src: 'Chill Shopping.mp4', title: 'Chill Shopping(Hate)', desc: 'Chill Shopping On The Streets' },
+      { src: 'for the love of kendrick   -- Video Editor.mp4', title: 'For The Hate Of Kendrick', desc: 'Pure Hate ' },
+      { src: 'No chains. No limits. Just motion.mp4', title: 'No Limits Just Motion', desc: 'Zero Emotion ' },
+      { src: 'shot and edited by mee sound by stones.mp4', title: 'Chill Strings(Nostalgia)', desc: 'Strings In the Streets Of Aba' },
+      { src: 'procoach(Intro Splash Screen) 1.png', title: 'ProCoach — Intro Splash', desc: 'AI-powered eFootball coaching — full product branding and onboarding UI.' },
+      { src: 'procoach-coach-coach-assignment-taining-plan.png', title: 'ProCoach — Coach Assignment', desc: 'Clean, high-contrast dashboard system for a sports-tech training plan.' },
+      { src: 'procoach-post-match-breakdown.png', title: 'ProCoach — Post Match Breakdown', desc: 'Data-heavy analytics and player insights, kept elegant and readable.' },
+      { src: 'Screenshot 2026-06-29 182258.png', title: 'ProCoach — Infinity Launch', desc: 'Brand identity launch screen.' },
+      { src: 'Screenshot 2026-07-04 113309.png', title: 'Design. Your Future.', desc: 'Bold, futuristic tech brand campaign.' },
+      { src: 'Screenshot 2026-07-04 113323.png', title: 'Happy Weekend', desc: 'Vibrant lifestyle and brand social post.' },
+     
+      { src: 'Screenshot 2026-07-04 113458.png', title: 'Victor Osimhen — Hero Design', desc: 'Athlete portrait series with a hero-shot treatment.' },
+      { src: 'Screenshot 2026-07-04 113541.png', title: 'Cafe Boba — Brown Boba Coffee', desc: 'Product photography and ad design.' },
+      { src: 'Screenshot 2026-06-29 182258.png', title: 'PRIDE', desc: 'Music-inspired editorial poster.' },
+      { src: 'Screenshot 2026-07-04 113414.png', title: 'FOCUS', desc: 'Typographic, editorial-style poster.' },
+      { src: 'Screenshot 2026-07-04 113402.png', title: 'LEAD — New Week', desc: 'Motivational sports mindset graphic.' },
+      { src: 'Screenshot 2026-07-04 113343.png', title: 'Simplicity Is The Key', desc: 'Conceptual design exploration.' },
+    ];
+
+    let currentSlide = 0;
+    let autoplayTimer = null;
+
+    function isVideo(src) {
+      return /\.(mp4|webm|mov|ogg)$/i.test(src);
+    }
+
+    function renderSlide(index) {
+      const item = portfolioItems[index];
+      const img = document.getElementById('slide-image');
+      const video = document.getElementById('slide-video');
+
+      if (isVideo(item.src)) {
+        img.classList.add('hidden');
+        img.src = '';
+        video.classList.remove('hidden');
+        if (video.getAttribute('src') !== item.src) {
+          video.src = item.src;
+          video.load();
+        }
+        // Video slides play automatically; pause the image-carousel timer
+        // while it plays, then move to the next slide once it ends.
+        stopAutoplay();
+        video.currentTime = 0;
+        video.play().catch(() => { /* autoplay blocked — user can hit play manually */ });
+        video.onended = () => changeSlide(1);
+      } else {
+        video.pause();
+        video.onended = null;
+        video.removeAttribute('src');
+        video.load();
+        video.classList.add('hidden');
+        img.classList.remove('hidden');
+        img.style.opacity = 0;
+        setTimeout(() => {
+          img.src = item.src;
+          img.alt = item.title;
+          img.style.opacity = 1;
+        }, 150);
+      }
+
+      document.getElementById('slide-title').textContent = item.title;
+      document.getElementById('slide-desc').textContent = item.desc;
+      document.getElementById('slide-counter').textContent =
+        String(index + 1).padStart(2, '0') + ' / ' + String(portfolioItems.length).padStart(2, '0');
+
+      document.querySelectorAll('.thumb').forEach((el, i) => el.classList.toggle('active', i === index));
+      const activeThumb = document.querySelector('.thumb.active');
+      if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function changeSlide(delta) {
+      currentSlide = (currentSlide + delta + portfolioItems.length) % portfolioItems.length;
+      renderSlide(currentSlide);
+      restartAutoplay();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      renderSlide(currentSlide);
+      restartAutoplay();
+    }
+
+    function startAutoplay() {
+      if (isVideo(portfolioItems[currentSlide].src)) return; // the video's 'ended' event drives advancing instead
+      autoplayTimer = setInterval(() => changeSlideSilent(1), 5000);
+    }
+    function changeSlideSilent(delta) {
+      currentSlide = (currentSlide + delta + portfolioItems.length) % portfolioItems.length;
+      renderSlide(currentSlide);
+    }
+    function stopAutoplay() {
+      clearInterval(autoplayTimer);
+    }
+    function restartAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    function buildThumbnails() {
+      const strip = document.getElementById('thumb-strip');
+      strip.innerHTML = portfolioItems.map((item, i) => {
+        const media = isVideo(item.src)
+          ? `<video src="${item.src}" muted preload="metadata"></video><span class="thumb-play"><i class="fas fa-play"></i></span>`
+          : `<img src="${item.src}" alt="" loading="lazy">`;
+        return `<button type="button" class="thumb${i === 0 ? ' active' : ''}" role="tab" aria-label="${item.title}" onclick="goToSlide(${i})">${media}</button>`;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      buildThumbnails();
+      renderSlide(0);
+      startAutoplay();
+
+      const stage = document.getElementById('slide-stage');
+      stage.addEventListener('mouseenter', stopAutoplay);
+      stage.addEventListener('mouseleave', startAutoplay);
+      stage.addEventListener('click', () => {
+        const item = portfolioItems[currentSlide];
+        if (isVideo(item.src)) return; // video already has its own play/pause controls
+        showImageModal(item.src, item.title, item.desc);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+        if (e.key === 'ArrowRight') changeSlide(1);
+      });
+    });
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      const btn = document.getElementById('menu-toggle');
+      const isOpen = menu.classList.toggle('open');
+      icon.classList.toggle('fa-bars', !isOpen);
+      icon.classList.toggle('fa-xmark', isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    // Close the mobile menu automatically if the window is resized up to desktop width
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) {
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        menu.classList.remove('open');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    function showImageModal(src, title, desc) {
+      const modal = document.getElementById('image-modal');
+      document.getElementById('modal-image').src = src;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function hideImageModal() {
+      const modal = document.getElementById('image-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const type = document.getElementById('project-type').value;
+      const msg = document.getElementById('message').value;
+
+      const subject = `Project Inquiry from ${name} — ${type}`;
+      const body = `Hi Iyiola,\n\nName: ${name}\nEmail: ${email}\nType: ${type}\n\n${msg}\n\nBest,\n${name}`;
+      window.location.href = `mailto:iyiola.kayodeoni@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    // Media error handling — flags broken filenames instead of failing silently
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('img').forEach(img => {
+        img.onerror = () => {
+          img.style.border = '1px dashed #555';
+          img.alt = img.alt + ' (check filename)';
+        };
+      });
+      document.querySelectorAll('video').forEach(video => {
+        video.onerror = () => {
+          console.warn('Video failed to load — check filename/path:', video.currentSrc || video.src);
+          video.style.border = '1px dashed #555';
+        };
+      });
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a15decc1bb18ede7',t:'MTc4MzE2NTk1Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
